@@ -1,4 +1,5 @@
 import { footerLinks, footerBrand } from '../data/footer.js';
+import { dealership } from '../config/dealership.js';
 import LoginDropdown from './LoginDropdown.jsx';
 
 function LinkList({ links, className = 'links-list' }) {

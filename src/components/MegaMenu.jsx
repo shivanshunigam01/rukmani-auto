@@ -1,16 +1,64 @@
-import { useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { categoryGroups } from '../data/navigation.js';
 import { catalogue } from '../data/vehicles.js';
 import VehicleGroups from './VehicleGroups.jsx';
 
-const firstCategory = categoryGroups[0].items[0].id;
+const defaultCategory = categoryGroups[0]?.items[0]?.id ?? 'traveller';
 
-/** Desktop "Vehicles" mega menu: category tabs on the left, models of the hovered category on the right. */
-export default function MegaMenu({ open, onMouseEnter, onMouseLeave }) {
-  const [activeCategory, setActiveCategory] = useState(firstCategory);
+/** Desktop "Explore Vehicles" mega menu: category tabs on the left, models on the right. */
+const MegaMenu = forwardRef(function MegaMenu({ open, onMouseEnter, onMouseLeave }, ref) {
+  const [activeCategory, setActiveCategory] = useState(defaultCategory);
+  const wrapRef = useRef(null);
+  const productPanelRef = useRef(null);
+
+  useImperativeHandle(ref, () => wrapRef.current);
+
+  useEffect(() => {
+    if (open) setActiveCategory(defaultCategory);
+  }, [open]);
+
+  /** Keep wheel / trackpad scroll inside the product grid; do not chain to the page behind. */
+  const onWheel = (e) => {
+    if (!open) return;
+
+    const panel = productPanelRef.current;
+    if (!panel) {
+      e.preventDefault();
+      return;
+    }
+
+    const scrollable = panel.scrollHeight > panel.clientHeight + 1;
+
+    if (!panel.contains(e.target)) {
+      e.preventDefault();
+      if (scrollable) panel.scrollTop += e.deltaY;
+      return;
+    }
+
+    if (!scrollable) {
+      e.preventDefault();
+      return;
+    }
+
+    const { scrollTop, scrollHeight, clientHeight } = panel;
+    const maxScroll = scrollHeight - clientHeight;
+    const goingUp = e.deltaY < 0;
+    const goingDown = e.deltaY > 0;
+
+    if ((scrollTop <= 0 && goingUp) || (scrollTop >= maxScroll - 1 && goingDown)) {
+      e.preventDefault();
+    }
+  };
 
   return (
-    <div className={`mega-menu-wrap${open ? '' : ' hidemenu'}`} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+    <div
+      ref={wrapRef}
+      className={`mega-menu-wrap${open ? '' : ' hidemenu'}`}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onWheel={onWheel}
+      aria-hidden={!open}
+    >
       <div className="ast-container">
         <div className="mega-menu-row">
           <div className="mega-menu-tabs">
@@ -35,7 +83,7 @@ export default function MegaMenu({ open, onMouseEnter, onMouseLeave }) {
             ))}
           </div>
 
-          <div className="mega-menu-links">
+          <div className="mega-menu-links" ref={productPanelRef}>
             {Object.entries(catalogue).map(([id, groups]) => (
               <div key={id} id={`catname_${id}`} className={`mm-container${id === activeCategory ? ' active' : ' hidediv'}`}>
                 <ul className="menu-firstlevel-post">
@@ -48,4 +96,6 @@ export default function MegaMenu({ open, onMouseEnter, onMouseLeave }) {
       </div>
     </div>
   );
-}
+});
+
+export default MegaMenu;

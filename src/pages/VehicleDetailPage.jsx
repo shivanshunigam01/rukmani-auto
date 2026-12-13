@@ -1,11 +1,18 @@
-import { useParams, Link } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Container, Widget, Heading } from '../components/Elementor.jsx';
 import { products } from '../data/home.js';
 import { dealership } from '../config/dealership.js';
 
+const TRAVELLER_SLUG = 'traveller';
+
 export default function VehicleDetailPage() {
   const { slug } = useParams();
-  const vehicle = products.find(p => p.href.includes(slug));
+
+  if (slug === TRAVELLER_SLUG) {
+    return <Navigate to="/vehicles/traveller" replace />;
+  }
+
+  const vehicle = products.find((p) => p.href.startsWith('/') && p.href.includes(slug));
 
   if (!vehicle) {
     return (

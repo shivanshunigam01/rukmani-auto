@@ -46,19 +46,19 @@ export const dealership = {
     canonical: 'https://rukmani-motors.vercel.app',
   },
 
-  // Brand and logos
+  // Brand and logos (Rukmani Auto only — no Force Motors logo assets)
   branding: {
-    logo: '/images/force-logo.svg',
-    logoFooter: '/images/force-logo-footer.webp',
-    mobileLogoUrl: '/images/force-logo-mobile.webp',
-    faviconUrl: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90" font-family="Arial">R</text></svg>',
+    logo: '/images/rukmani-logo.png',
+    logoFooter: '/images/rukmani-logo.png',
+    mobileLogoUrl: '/images/rukmani-logo.png',
+    faviconUrl: '/images/rukmani-logo.png',
+    logoAlt: 'Rukmani Auto',
   },
 
-  // Parent manufacturer
+  // Parent manufacturer (text references only)
   manufacturer: {
     name: 'Force Motors',
     website: 'https://www.forcemotors.com',
-    logo: '/images/force-logo.svg',
   },
 
   // Product lines - vehicles offered by this dealership

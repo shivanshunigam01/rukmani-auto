@@ -1,13 +1,19 @@
 // Header, mega-menu tabs and mobile-menu links.
 // Updated for Rukmani Auto dealership
 
+import { dealership } from '../config/dealership.js';
+
 export const brand = {
-  "logo": "/images/force-logo.svg",
-  "mobileLogo": "/images/force-logo-mobile.webp",
-  "hamburgerIcon": "/images/icon-hamburger.svg",
-  "dealerIcon": "/images/icon-dealer.svg",
-  "home": "/"
+  logo: dealership.branding.logo,
+  mobileLogo: dealership.branding.mobileLogoUrl,
+  logoAlt: dealership.branding.logoAlt,
+  hamburgerIcon: '/images/icon-hamburger.svg',
+  dealerIcon: '/images/icon-dealer.svg',
+  home: '/',
 };
+
+/** Desktop mega menu opens on hover over this nav item. */
+export const VEHICLES_MENU_ID = 'menu-item-vehicles';
 
 export const mainMenu = [
   {
@@ -23,9 +29,10 @@ export const mainMenu = [
     "children": []
   },
   {
-    "id": "menu-item-vehicles",
+    "id": VEHICLES_MENU_ID,
     "label": "Explore Vehicles",
     "href": "/vehicles",
+    "megaMenu": true,
     "children": []
   },
   {
@@ -71,64 +78,29 @@ export const mobileExtraLinks = [
   }
 ];
 
+/** Left column in the desktop mega menu (ids must match catalogue keys in vehicles.js). */
 export const categoryGroups = [
   {
-    "title": "Our Vehicles",
-    "items": [
-      {
-        "label": "Force Urbania",
-        "href": "/vehicles/urbania",
-        "id": "urbania",
-        "newTab": false
-      },
-      {
-        "label": "Force Traveller",
-        "href": "/vehicles/traveller",
-        "id": "traveller",
-        "newTab": false
-      },
-      {
-        "label": "Force Trax Gama",
-        "href": "/vehicles/trax-gama",
-        "id": "trax-gama",
-        "newTab": false
-      },
-      {
-        "label": "Force Trax Cruiser",
-        "href": "/vehicles/trax-cruiser",
-        "id": "trax-cruiser",
-        "newTab": false
-      },
-      {
-        "label": "Force Monobus",
-        "href": "/vehicles/monobus",
-        "id": "monobus",
-        "newTab": false
-      }
-    ]
+    title: 'Commercial Vehicles',
+    items: [
+      { label: 'Traveller N', href: '/vehicles/traveller', id: 'traveller', newTab: false },
+      { label: 'Urbania DX', href: '/vehicles/urbania', id: 'urbania', newTab: false },
+      { label: 'Monobus', href: '/vehicles/monobus', id: 'monobus', newTab: false },
+      { label: 'Trax', href: '/vehicles/trax-gama', id: 'trax', newTab: false },
+      { label: 'Special Applications', href: '/vehicles', id: 'special-applications', newTab: false },
+    ],
   },
   {
-    "title": "Services",
-    "items": [
-      {
-        "label": "Sales & Enquiry",
-        "href": "/enquiry",
-        "id": "enquiry",
-        "newTab": false
-      },
-      {
-        "label": "Book Test Drive",
-        "href": "/book-test-drive",
-        "id": "test-drive",
-        "newTab": false
-      },
-      {
-        "label": "Service & Support",
-        "href": "/service",
-        "id": "service",
-        "newTab": false
-      }
-    ]
-  }
+    title: 'Special Vehicles',
+    items: [
+      { label: 'Gurkha', href: '/vehicles', id: 'gurkha', newTab: false },
+    ],
+  },
+  {
+    title: 'Electric Vehicle',
+    items: [
+      { label: 'EV', href: '/vehicles', id: 'ev', newTab: false },
+    ],
+  },
 ];
 

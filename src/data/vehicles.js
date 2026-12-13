@@ -324,8 +324,9 @@ export const catalogue = {
         "image": "/images/gurkha-menu.webp",
         "alt": "gurkha",
         "text": "The Force Gurkha blends endurance & off-road strength-built for explorers who go beyond conventional roads.",
-        "href": "https://forcegurkha.co.in/",
-        "cta": "Explore More"
+        "href": "/enquiry?model=Gurkha",
+        "cta": "Enquire Now",
+        "newTab": false
       }
     }
   ],

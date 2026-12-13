@@ -24,7 +24,7 @@ export default function MobileMenu({ open, onClose }) {
     <div className={`mobile-menu${open ? ' showmobmenu' : ''}`}>
       <div className="mobile-menu-inner">
         <div className="mob-menu-title">
-          <img src={brand.mobileLogo} alt="Rukmani Auto" />
+          <img src={brand.mobileLogo} alt={brand.logoAlt} />
           <div className="closemobmenu" onClick={onClose} role="button" aria-label="Close menu" />
         </div>
 

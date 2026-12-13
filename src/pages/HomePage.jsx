@@ -6,6 +6,7 @@ import ExpertiseSection from '../components/ExpertiseSection.jsx';
 import SpotlightSection from '../components/SpotlightSection.jsx';
 import CareerCta from '../components/CareerCta.jsx';
 
+/** Home sections only; chrome comes from `SiteLayout`. */
 export default function HomePage() {
   return (
     <>

@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Container, Widget, Heading, ThemeButton } from '../components/Elementor.jsx';
 import EnquiryPopup from '../components/EnquiryPopup.jsx';
 import { dealership } from '../config/dealership.js';
 
 export default function EnquiryPage() {
+  const [searchParams] = useSearchParams();
+  const modelFromUrl = searchParams.get('model')?.trim() ?? '';
   const [enquiryOpen, setEnquiryOpen] = useState(true);
 
   return (
@@ -17,7 +20,11 @@ export default function EnquiryPage() {
         </p>
       </Widget>
 
-      <EnquiryPopup open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+      <EnquiryPopup
+        open={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
+        initialModel={modelFromUrl}
+      />
 
       <div style={{ marginTop: '40px', padding: '30px', backgroundColor: '#f9f9f9', borderRadius: '8px', textAlign: 'center' }}>
         <h3>Connect with Us Directly</h3>

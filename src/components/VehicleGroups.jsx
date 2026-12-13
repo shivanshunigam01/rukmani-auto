@@ -32,7 +32,7 @@ export default function VehicleGroups({ groups }) {
           </div>
           <div className="gutext">
             <span>{group.feature.text}</span>
-            <ThemeButton href={group.feature.href} newTab>
+            <ThemeButton href={group.feature.href} newTab={Boolean(group.feature.newTab)}>
               {group.feature.cta}
             </ThemeButton>
           </div>

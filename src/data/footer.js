@@ -108,7 +108,7 @@ export const footerLinks = {
 };
 
 export const footerBrand = {
-  "logo": "/images/force-logo-footer.webp",
+  logo: dealership.branding.logoFooter,
   "agencyLogo": "/images/agency-logo.webp",
   "agencyHref": "https://www.ikf.co.in/web-design-company-pune/",
   "tollFree": {

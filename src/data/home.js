@@ -144,6 +144,22 @@ export const products = [
     "newTab": false,
     "image": "/images/product-trax.webp",
     "backdrop": "/images/product-bg-trax.webp"
+  },
+  {
+    "name": "Gurkha",
+    "description": "The Force Gurkha blends endurance and off-road strength—built for explorers who go beyond conventional roads.",
+    "href": "/enquiry?model=Gurkha",
+    "newTab": false,
+    "image": "/images/product-gurkha.webp",
+    "backdrop": "/images/product-bg-gurkha.webp"
+  },
+  {
+    "name": "EV",
+    "description": "Sustainable shared mobility with the e-Traveller Smart Citibus EV and Force’s growing electric vehicle line-up.",
+    "href": "/vehicles",
+    "newTab": false,
+    "image": "/images/product-ev.webp",
+    "backdrop": "/images/product-bg-ev.webp"
   }
 ];
 

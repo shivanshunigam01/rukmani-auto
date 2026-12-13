@@ -1,23 +1,25 @@
 import { useRef, useState } from 'react';
-import { brand, mainMenu, rightMenu } from '../data/navigation.js';
+import { useLocation } from 'react-router-dom';
+import { brand, mainMenu, rightMenu, VEHICLES_MENU_ID } from '../data/navigation.js';
 import MegaMenu from './MegaMenu.jsx';
 import MobileMenu from './MobileMenu.jsx';
 
-const VEHICLES_ITEM = 'menu-item-194';
-
-function MenuList({ id, withIds = true, onVehiclesHover }) {
+function MenuList({ id, withIds = true, onVehiclesHover, vehiclesItemRef }) {
   return (
     <ul id={id} className="menu">
       {mainMenu.map((item) => {
         const hasChildren = item.children.length > 0;
-        const isVehicles = item.id === VEHICLES_ITEM;
+        const isVehiclesMega = item.id === VEHICLES_MENU_ID || item.megaMenu;
+        const hoverProps = isVehiclesMega && onVehiclesHover ? onVehiclesHover : {};
         return (
           <li
             key={item.id}
+            ref={isVehiclesMega ? vehiclesItemRef : undefined}
             id={withIds ? item.id : undefined}
-            className={`menu-item menu-item-type-post_type menu-item-object-page${hasChildren ? ' menu-item-has-children' : ''} ${item.id}`}
+            className={`menu-item menu-item-type-post_type menu-item-object-page${hasChildren || isVehiclesMega ? ' menu-item-has-children' : ''} ${item.id}`}
+            {...hoverProps}
           >
-            <a href={item.href} {...(isVehicles && onVehiclesHover ? onVehiclesHover : {})}>
+            <a href={item.href}>
               {item.label}
             </a>
             {hasChildren && (
@@ -36,33 +38,85 @@ function MenuList({ id, withIds = true, onVehiclesHover }) {
   );
 }
 
-export default function Header({ mobileMenuOpen, onMobileMenuChange }) {
-  const [megaOpen, setMegaOpen] = useState(false);
+export default function Header({
+  mobileMenuOpen,
+  onMobileMenuChange,
+  megaMenuOpen,
+  onMegaMenuOpenChange,
+}) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const closeTimer = useRef(null);
+  const megaMenuRef = useRef(null);
+  const vehiclesItemRef = useRef(null);
 
-  // The mega menu stays open while the pointer is over either the "Vehicles" link or the menu itself.
-  const hoverHandlers = {
-    onMouseEnter: () => {
-      clearTimeout(closeTimer.current);
-      setMegaOpen(true);
-    },
-    onMouseLeave: () => {
-      closeTimer.current = setTimeout(() => setMegaOpen(false), 80);
+  const location = useLocation();
+
+  const setMegaOpen = (open) => {
+    onMegaMenuOpenChange?.(open);
+  };
+
+  const isMegaHoverTarget = (node) => {
+    if (!node || !(node instanceof Node)) return false;
+    return Boolean(vehiclesItemRef.current?.contains(node) || megaMenuRef.current?.contains(node));
+  };
+
+  const scheduleMegaClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 200);
+  };
+
+  const openMegaMenu = () => {
+    clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  };
+
+  const vehiclesHoverHandlers = {
+    onMouseEnter: openMegaMenu,
+    onMouseLeave: (e) => {
+      if (isMegaHoverTarget(e.relatedTarget)) return;
+      scheduleMegaClose();
     },
   };
 
+  const megaPanelHoverHandlers = {
+    onMouseEnter: openMegaMenu,
+    onMouseLeave: (e) => {
+      if (isMegaHoverTarget(e.relatedTarget)) return;
+      scheduleMegaClose();
+    },
+  };
+
+  const onHeaderMouseLeave = (e) => {
+    const next = e.relatedTarget;
+    if (next && e.currentTarget.contains(next)) return;
+    clearTimeout(closeTimer.current);
+    setMegaOpen(false);
+  };
+
   return (
-    <header id="site-header" className="site-header dynamic-header menu-dropdown-tablet">
+    <header
+      id="site-header"
+      className="site-header dynamic-header menu-dropdown-tablet"
+      onMouseLeave={onHeaderMouseLeave}
+    >
       <div className="header-inner">
         <nav className="site-navigation show" aria-label="Main menu">
-          <MenuList id="menu-mein-menu" onVehiclesHover={hoverHandlers} />
+          <MenuList
+            id="menu-mein-menu"
+            onVehiclesHover={vehiclesHoverHandlers}
+            vehiclesItemRef={vehiclesItemRef}
+          />
         </nav>
 
         <div className="site-branding show-logo">
           <div className="site-logo show">
-            <a href={brand.home} className="custom-logo-link" rel="home" aria-current="page">
-              <img width="94" height="61" src={brand.logo} className="custom-logo" alt="Force Motors Limited" />
+            <a
+              href={brand.home}
+              className="custom-logo-link"
+              rel="home"
+              {...(location.pathname === '/' ? { 'aria-current': 'page' } : {})}
+            >
+              <img width="94" height="61" src={brand.logo} className="custom-logo" alt={brand.logoAlt} />
             </a>
           </div>
         </div>
@@ -99,7 +153,7 @@ export default function Header({ mobileMenuOpen, onMobileMenuChange }) {
       </div>
 
       <MobileMenu open={mobileMenuOpen} onClose={() => onMobileMenuChange(false)} />
-      <MegaMenu open={megaOpen} {...hoverHandlers} />
+      <MegaMenu ref={megaMenuRef} open={Boolean(megaMenuOpen)} {...megaPanelHoverHandlers} />
     </header>
   );
 }

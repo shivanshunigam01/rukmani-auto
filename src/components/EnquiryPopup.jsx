@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { bookModels, consentOptions, consentNote } from '../data/enquiry.js';
 
 const MESSAGE_MAX = 500;
@@ -11,9 +11,26 @@ const onlyPhoneChars = (v) => v.replace(/[^0-9+()]/g, '');
  * "Book Now" enquiry form. On the WordPress site this posted to Contact Form 7;
  * pass `onSubmit(data)` to send it to your own backend.
  */
-export default function EnquiryPopup({ open, onClose, onSubmit }) {
+export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '', initialMessage = '' }) {
   const [form, setForm] = useState(EMPTY);
   const [showCounter, setShowCounter] = useState(false);
+
+  const modelOptions = useMemo(() => {
+    if (initialModel && !bookModels.includes(initialModel)) {
+      return [initialModel, ...bookModels];
+    }
+    return bookModels;
+  }, [initialModel]);
+
+  useEffect(() => {
+    if (!open) return;
+    setForm({
+      ...EMPTY,
+      model: initialModel,
+      message: initialMessage,
+    });
+    setShowCounter(Boolean(initialMessage));
+  }, [open, initialModel, initialMessage]);
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
   const toggleConsent = (value) =>
@@ -86,7 +103,7 @@ export default function EnquiryPopup({ open, onClose, onSubmit }) {
                           onChange={(e) => set('model', e.target.value)}
                         >
                           <option value="">Select Model*</option>
-                          {bookModels.map((m) => (
+                          {modelOptions.map((m) => (
                             <option key={m} value={m}>
                               {m}
                             </option>
