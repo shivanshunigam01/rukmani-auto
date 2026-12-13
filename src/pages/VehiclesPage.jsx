@@ -211,12 +211,6 @@ export default function VehiclesPage() {
               <Widget id="223f839" type="text-editor" className="elementor-widget__width-initial" animation="fadeInUp" delay={500}>
                 {dealer.text}
               </Widget>
-              <Widget id="993efd6" type="html" animation="fadeInUp" delay={1500}>
-                <ThemeButton href={dealer.href} className="vehicle-dlr">
-                  Find a Dealer
-                </ThemeButton>{' '}
-                <ThemeButton href={dealer.href}>Explore Services</ThemeButton>
-              </Widget>
               <Widget id="0266577" type="html">
                 <img src={vehicleStrip.mobile} className="mob-vehicle-strip" alt="" />
                 <ul className="abt-vehicle-list" style={{ maxWidth: 1130, margin: '0 auto' }}>

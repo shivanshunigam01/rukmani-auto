@@ -93,7 +93,7 @@ export const categoryGroups = [
   {
     title: 'Special Vehicles',
     items: [
-      { label: 'Gurkha', href: '/vehicles', id: 'gurkha', newTab: false },
+      { label: 'Gurkha', href: '/enquiry?model=Gurkha', id: 'gurkha', newTab: false },
     ],
   },
   {

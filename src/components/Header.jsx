@@ -4,46 +4,45 @@ import { brand, mainMenu, rightMenu, VEHICLES_MENU_ID } from '../data/navigation
 import MegaMenu from './MegaMenu.jsx';
 import MobileMenu from './MobileMenu.jsx';
 
-function MenuList({ id, withIds = true, onVehiclesHover, vehiclesItemRef }) {
-  return (
-    <ul id={id} className="menu">
-      {mainMenu.map((item) => {
-        const hasChildren = item.children.length > 0;
-        const isVehiclesMega = item.id === VEHICLES_MENU_ID || item.megaMenu;
-        const hoverProps = isVehiclesMega && onVehiclesHover ? onVehiclesHover : {};
-        return (
-          <li
-            key={item.id}
-            ref={isVehiclesMega ? vehiclesItemRef : undefined}
-            id={withIds ? item.id : undefined}
-            className={`menu-item menu-item-type-post_type menu-item-object-page${hasChildren || isVehiclesMega ? ' menu-item-has-children' : ''} ${item.id}`}
-            {...hoverProps}
-          >
-            <a href={item.href}>
-              {item.label}
-            </a>
-            {hasChildren && (
-              <ul className="sub-menu">
-                {item.children.map((child) => (
-                  <li key={child.href} className="menu-item menu-item-type-post_type menu-item-object-page">
-                    <a href={child.href}>{child.label}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 export default function Header({
   mobileMenuOpen,
   onMobileMenuChange,
   megaMenuOpen,
   onMegaMenuOpenChange,
 }) {
+  function MenuList({ id, withIds = true, onVehiclesHover, vehiclesItemRef }) {
+    return (
+      <ul id={id} className="menu">
+        {mainMenu.map((item) => {
+          const hasChildren = item.children.length > 0;
+          const isVehiclesMega = item.id === VEHICLES_MENU_ID || item.megaMenu;
+          const hoverProps = isVehiclesMega && onVehiclesHover ? onVehiclesHover : {};
+          return (
+            <li
+              key={item.id}
+              ref={isVehiclesMega ? vehiclesItemRef : undefined}
+              id={withIds ? item.id : undefined}
+              className={`menu-item menu-item-type-post_type menu-item-object-page${hasChildren || isVehiclesMega ? ' menu-item-has-children' : ''} ${item.id}`}
+              {...hoverProps}
+            >
+              <a href={item.href}>
+                {item.label}
+              </a>
+              {hasChildren && (
+                <ul className="sub-menu">
+                  {item.children.map((child) => (
+                    <li key={child.href} className="menu-item menu-item-type-post_type menu-item-object-page">
+                      <a href={child.href}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const closeTimer = useRef(null);
   const megaMenuRef = useRef(null);

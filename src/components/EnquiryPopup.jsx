@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { bookModels, consentOptions, consentNote } from '../data/enquiry.js';
+import { getCitiesForStateName, indianStates } from '../data/indiaLocations.js';
+import { saveEnquiry } from '../admin/store/enquiryStore.js';
 
 const MESSAGE_MAX = 500;
 const EMPTY = { name: '', email: '', mobile: '', city: '', state: '', model: '', message: '', consent: [] };
@@ -8,29 +10,52 @@ const onlyLetters = (v) => v.replace(/[^A-Za-z ]/g, '');
 const onlyPhoneChars = (v) => v.replace(/[^0-9+()]/g, '');
 
 /**
- * "Book Now" enquiry form. On the WordPress site this posted to Contact Form 7;
- * pass `onSubmit(data)` to send it to your own backend.
+ * "Book Now" enquiry form.
+ * By default every submission is saved to the admin panel's enquiry store (see
+ * src/admin/store/enquiryStore.js). Pass `onSubmit(data)` to handle it yourself instead.
+ * `defaultModel` / `initialModel` pre-select a model; `initialMessage` pre-fills the message.
  */
-export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '', initialMessage = '' }) {
+export default function EnquiryPopup({
+  open,
+  onClose,
+  onSubmit,
+  defaultModel = '',
+  initialModel = '',
+  initialMessage = '',
+}) {
+  const modelPreset = defaultModel || initialModel;
   const [form, setForm] = useState(EMPTY);
   const [showCounter, setShowCounter] = useState(false);
+  const [status, setStatus] = useState({ state: 'idle', ref: '', error: '' });
 
   const modelOptions = useMemo(() => {
-    if (initialModel && !bookModels.includes(initialModel)) {
-      return [initialModel, ...bookModels];
+    if (modelPreset && !bookModels.includes(modelPreset)) {
+      return [modelPreset, ...bookModels];
     }
     return bookModels;
-  }, [initialModel]);
+  }, [modelPreset]);
+
+  const cityOptions = useMemo(() => getCitiesForStateName(form.state), [form.state]);
+
+  const setStateName = (stateName) => {
+    setForm((f) => ({ ...f, state: stateName, city: '' }));
+  };
 
   useEffect(() => {
     if (!open) return;
     setForm({
       ...EMPTY,
-      model: initialModel,
+      model: modelPreset,
       message: initialMessage,
     });
     setShowCounter(Boolean(initialMessage));
-  }, [open, initialModel, initialMessage]);
+    setStatus({ state: 'idle', ref: '', error: '' });
+  }, [open, modelPreset, initialMessage]);
+
+  const close = () => {
+    setStatus({ state: 'idle', ref: '', error: '' });
+    onClose();
+  };
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
   const toggleConsent = (value) =>
@@ -41,11 +66,25 @@ export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (onSubmit) await onSubmit(form);
-    else console.info('Enquiry form submitted (no backend connected):', form);
-    setForm(EMPTY);
-    setShowCounter(false);
-    onClose();
+    setStatus({ state: 'saving', ref: '', error: '' });
+    try {
+      let ref = '';
+      if (onSubmit) await onSubmit(form);
+      else {
+        const saved = await saveEnquiry({
+          ...form,
+          type: 'Vehicle booking',
+          source: 'Book Now popup',
+          page: window.location.pathname,
+        });
+        ref = saved.ref;
+      }
+      setForm(EMPTY);
+      setShowCounter(false);
+      setStatus({ state: 'done', ref, error: '' });
+    } catch (err) {
+      setStatus({ state: 'idle', ref: '', error: 'Sorry, we could not submit your enquiry. Please call +91 91246 28427.' });
+    }
   };
 
   const remaining = MESSAGE_MAX - form.message.length;
@@ -68,14 +107,65 @@ export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '
     </li>
   );
 
+  const selectField = (name, { placeholder, options, disabled = false, onChange }) => (
+    <li>
+      <p>
+        <span className="wpcf7-form-control-wrap">
+          <select
+            className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required"
+            required
+            disabled={disabled}
+            value={form[name]}
+            onChange={(e) => (onChange ? onChange(e.target.value) : set(name, e.target.value))}
+          >
+            <option value="">{placeholder}</option>
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </span>
+      </p>
+    </li>
+  );
+
   return (
     <div className={`custompopup${open ? ' showpopup' : ''}`}>
       <div className="popupinner">
         <div className="popupformfields">
-          <span className="closebtn" role="button" aria-label="Close" onClick={onClose}>
+          <span className="closebtn" role="button" aria-label="Close" onClick={close}>
             X
           </span>
+          {status.state === 'done' ? (
+            <div className="enquiry-thanks" role="status" style={{ padding: '30px 10px 20px', textAlign: 'center' }}>
+              <h5>Thank you!</h5>
+              <p style={{ margin: '10px 0 6px', fontSize: 18 }}>Your enquiry has been submitted.</p>
+              {status.ref && (
+                <p style={{ margin: '0 0 8px' }}>
+                  Reference number: <strong>{status.ref}</strong>
+                </p>
+              )}
+              <p style={{ margin: '0 0 24px', opacity: 0.8 }}>Our team at Rukmani Auto will contact you shortly.</p>
+              <a
+                href="#"
+                className="forcethembtn bluebtn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  close();
+                }}
+              >
+                <span>Close</span>
+              </a>
+            </div>
+          ) : (
+          <>
           <h5>Book Now</h5>
+          {status.error && (
+            <p role="alert" style={{ color: '#e5484d', margin: '0 0 12px' }}>
+              {status.error}
+            </p>
+          )}
           <div className="wpcf7 js">
             <form className="wpcf7-form init" onSubmit={handleSubmit}>
               <div className="enquiry">
@@ -90,8 +180,16 @@ export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '
                     inputMode: 'tel',
                     onChange: (e) => set('mobile', onlyPhoneChars(e.target.value)),
                   })}
-                  {field('city', { type: 'text', placeholder: 'City*' })}
-                  {field('state', { type: 'text', placeholder: 'State*' })}
+                  {selectField('state', {
+                    placeholder: 'State*',
+                    onChange: setStateName,
+                    options: indianStates.map((s) => ({ value: s.name, label: s.name })),
+                  })}
+                  {selectField('city', {
+                    placeholder: form.state ? 'City*' : 'Select state first',
+                    disabled: !form.state,
+                    options: cityOptions.map((city) => ({ value: city, label: city })),
+                  })}
 
                   <li className="onehalf">
                     <p>
@@ -168,7 +266,12 @@ export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '
                   <li className="fullw submtbtn">
                     <div className="themebtn frm-btn">
                       <p>
-                        <input className="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Submit" />
+                        <input
+                          className="wpcf7-form-control wpcf7-submit has-spinner"
+                          type="submit"
+                          value={status.state === 'saving' ? 'Submitting…' : 'Submit'}
+                          disabled={status.state === 'saving'}
+                        />
                       </p>
                     </div>
                   </li>
@@ -176,6 +279,8 @@ export default function EnquiryPopup({ open, onClose, onSubmit, initialModel = '
               </div>
             </form>
           </div>
+          </>
+          )}
         </div>
       </div>
     </div>

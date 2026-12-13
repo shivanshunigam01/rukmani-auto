@@ -2,6 +2,11 @@ import RichText from './RichText.jsx';
 import VehicleName from './VehicleName.jsx';
 import { ThemeButton } from './Elementor.jsx';
 
+/** Internal sales enquiry with this model pre-selected in the form. */
+export function enquiryHrefForModel(modelName) {
+  return `/enquiry?model=${encodeURIComponent(modelName)}`;
+}
+
 /**
  * The list of model groups for one vehicle category (e.g. Traveller N → Passenger, School Buses...).
  * Used by both the desktop mega menu and the mobile menu.
@@ -14,8 +19,8 @@ export default function VehicleGroups({ groups }) {
       </a>
       <ul className="menu-secondlevel-post">
         {group.models.map((model) => (
-          <li key={model.href}>
-            <a href={model.href} className="prod-card">
+          <li key={model.name}>
+            <a href={enquiryHrefForModel(model.name)} className="prod-card">
               <img src={model.image} alt={model.name} />
               <VehicleName name={model.name} />
             </a>

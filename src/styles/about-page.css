@@ -1,0 +1,546 @@
+/*
+ * About Rukmani Auto page.
+ * Banner, breadcrumb, .page-overview and .forcethembtn come from the global site.css.
+ * Everything new is prefixed "ra-". Colours and font follow the Force Motors design:
+ * blue #006CB5 / #0074C3, dark #0f0f13 / #1b1b23, Ubuntu.
+ */
+
+body.page-about-rukmani {
+  --ra-blue: #006cb5;
+  --ra-blue-light: #0074c3;
+  --ra-dark: #0f0f13;
+  --ra-dark-2: #1b1b23;
+  background: #000;
+}
+
+.ra-page {
+  /* the theme limits .site-main to 1140px on pages without an elementor-page-N class */
+  max-width: none !important;
+  width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  font-family: 'Ubuntu', sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- shared ---------- */
+.ra-title {
+  margin-bottom: 45px;
+}
+.ra-title h2 {
+  position: relative;
+  margin: 0 0 14px;
+  padding-bottom: 18px;
+  font-size: 42px;
+  line-height: 50px;
+  font-weight: 500;
+  color: #000;
+}
+.ra-title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 5px;
+  background: var(--ra-blue);
+  transform: skew(-15deg);
+}
+.ra-title p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--ra-blue-light);
+}
+.ra-title--light h2 {
+  color: #fff;
+}
+
+.ra-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ra-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+}
+.ra-buttons .forcethembtn {
+  margin: 0;
+}
+.ra-buttons .forcethembtn span {
+  padding: 8px 28px;
+}
+.ra-buttons .whtbtn {
+  background: #fff;
+  border-color: #fff;
+}
+.ra-buttons .whtbtn span {
+  color: #000;
+}
+.ra-buttons .whtbtn:hover span {
+  color: #fff;
+}
+
+/* ---------- overview ---------- */
+.ra-overview {
+  padding: 70px 0 90px;
+  margin-top: 0;
+}
+.ra-overview h4 {
+  max-width: 900px;
+}
+.ra-overview p {
+  max-width: 1000px;
+  font-size: 18px;
+  line-height: 30px;
+  margin: 0;
+}
+.ra-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ra-highlights li {
+  padding: 10px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: skew(-15deg);
+}
+.ra-highlights li:first-child {
+  background: var(--ra-blue);
+  border-color: var(--ra-blue);
+}
+
+/* ---------- dealership ---------- */
+.ra-dealership {
+  position: relative;
+  background: #fff;
+  padding: 110px 0;
+}
+.ra-dealership::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38%;
+  height: 100%;
+  background: #f2f5f9;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+.ra-dealership__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.ra-dealership__media {
+  position: relative;
+}
+.ra-dealership__media::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  bottom: -18px;
+  width: 55%;
+  height: 55%;
+  background: var(--ra-blue);
+  transform: skew(-8deg);
+  z-index: 0;
+}
+.ra-dealership__media img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+.ra-dealership__copy p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 30px;
+  color: #333;
+}
+.ra-location {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: var(--ra-dark);
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+.ra-location .ra-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  color: #2aa0ff;
+}
+
+/* ---------- vehicle range ---------- */
+.ra-range {
+  position: relative;
+  padding: 110px 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(0, 108, 181, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--ra-dark) 0%, #000 100%);
+}
+.ra-range__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.ra-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--ra-dark-2) 0%, #121219 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.ra-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 4px;
+  background: var(--ra-blue);
+  transition: width 0.5s;
+}
+.ra-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 116, 195, 0.6);
+  box-shadow: 0 20px 45px rgba(0, 108, 181, 0.25);
+}
+.ra-card:hover::before {
+  width: 100%;
+}
+.ra-card__img {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 210px;
+  padding: 30px 18px 10px;
+  background: radial-gradient(ellipse 70% 45% at 50% 85%, rgba(0, 116, 195, 0.45), transparent 70%);
+}
+.ra-card__img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.ra-card:hover .ra-card__img img {
+  transform: scale(1.06);
+}
+.ra-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 26px;
+}
+.ra-card__body h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #fff;
+}
+.ra-card__body p {
+  flex: 1;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #b9bcc6;
+}
+.ra-card__more {
+  align-self: flex-start;
+  position: relative;
+  padding-right: 26px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2aa0ff;
+}
+.ra-card__more::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  transition: right 0.3s;
+}
+.ra-card:hover .ra-card__more::after {
+  right: 0;
+}
+
+/* ---------- services ---------- */
+.ra-services {
+  padding: 110px 0;
+  background: #f2f5f9;
+}
+.ra-services__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ra-service {
+  position: relative;
+  padding: 36px 22px 32px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 15, 19, 0.06);
+  overflow: hidden;
+  transition: transform 0.4s, background 0.4s;
+}
+.ra-service::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--ra-blue);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.ra-service:hover {
+  transform: translateY(-6px);
+}
+.ra-service:hover::after {
+  transform: scaleX(1);
+}
+.ra-service__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 22px;
+  padding: 18px;
+  background: var(--ra-dark);
+  color: #fff;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  transition: background 0.4s;
+}
+.ra-service:hover .ra-service__icon {
+  background: var(--ra-blue);
+}
+.ra-service h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: #111;
+}
+
+/* ---------- contact ---------- */
+.ra-contact {
+  padding: 110px 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(0, 108, 181, 0.3), transparent 70%),
+    #000;
+}
+.ra-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: stretch;
+}
+.ra-contact__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ra-contact__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ra-contact__list .ra-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  background: var(--ra-blue);
+  color: #fff;
+  transform: skew(-10deg);
+}
+.ra-contact__list span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f93a0;
+}
+.ra-contact__list a,
+.ra-contact__list address {
+  font-size: 19px;
+  line-height: 28px;
+  font-style: normal;
+  color: #fff;
+  text-decoration: none;
+}
+.ra-contact__list a:hover {
+  color: #2aa0ff;
+}
+.ra-contact__map {
+  position: relative;
+  min-height: 460px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--ra-dark-2);
+}
+.ra-contact__map::before {
+  content: '';
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 120px;
+  height: 120px;
+  border-top: 5px solid var(--ra-blue);
+  border-right: 5px solid var(--ra-blue);
+  pointer-events: none;
+}
+.ra-contact__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  border: 0;
+  filter: grayscale(0.2);
+}
+
+/* ---------- vehicle strip ---------- */
+.ra-strip {
+  background: #000;
+  padding: 40px 10px 0;
+}
+.ra-strip .abt-vehicle-list {
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1280px) {
+  .ra-range__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ra-services__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ra-dealership__grid,
+  .ra-contact__grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .ra-dealership::before {
+    display: none;
+  }
+  .ra-dealership,
+  .ra-range,
+  .ra-services,
+  .ra-contact {
+    padding: 80px 0;
+  }
+  .ra-strip .mob-vehicle-strip {
+    width: 100%;
+    margin: 0 0 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ra-title h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .ra-title p,
+  .ra-overview p,
+  .ra-dealership__copy p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .ra-overview {
+    padding: 50px 0 60px;
+  }
+  .ra-highlights li {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+  .ra-dealership,
+  .ra-range,
+  .ra-services,
+  .ra-contact {
+    padding: 60px 0;
+  }
+  .ra-range__grid,
+  .ra-services__grid {
+    grid-template-columns: 1fr;
+  }
+  .ra-services__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ra-service {
+    padding: 26px 14px 22px;
+  }
+  .ra-service:last-child {
+    grid-column: 1 / -1;
+  }
+  .ra-service__icon {
+    width: 64px;
+    height: 64px;
+    padding: 15px;
+  }
+  .ra-service h3 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .ra-contact__list a,
+  .ra-contact__list address {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .ra-contact__map,
+  .ra-contact__map iframe {
+    min-height: 340px;
+  }
+  .ra-contact__map::before {
+    right: -8px;
+    top: -8px;
+    width: 80px;
+    height: 80px;
+  }
+}

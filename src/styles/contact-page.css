@@ -1,0 +1,653 @@
+/*
+ * Contact Rukmani Auto page.
+ * Banner, breadcrumb, .page-overview and .forcethembtn come from the global site.css.
+ * Everything new is prefixed "rc-". Colours and font follow the Force Motors design:
+ * blue #006CB5 / #0074C3, dark #0f0f13 / #1b1b23, Ubuntu.
+ */
+
+body.page-contact-rukmani {
+  --rc-blue: #006cb5;
+  --rc-blue-light: #0074c3;
+  --rc-dark: #0f0f13;
+  --rc-dark-2: #1b1b23;
+  --rc-wa: #25d366;
+  background: #000;
+}
+
+.rc-page {
+  /* the theme limits .site-main to 1140px on pages without an elementor-page-N class */
+  max-width: none !important;
+  width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  font-family: 'Ubuntu', sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- shared ---------- */
+.rc-title {
+  margin-bottom: 40px;
+}
+.rc-title h2 {
+  position: relative;
+  margin: 0 0 14px;
+  padding-bottom: 18px;
+  font-size: 42px;
+  line-height: 50px;
+  font-weight: 500;
+  color: #000;
+}
+.rc-title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70px;
+  height: 5px;
+  background: var(--rc-blue);
+  transform: skew(-15deg);
+}
+.rc-title p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--rc-blue-light);
+}
+.rc-title--light h2 {
+  color: #fff;
+}
+
+.rc-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rc-buttons,
+.rc-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+}
+.rc-page .forcethembtn {
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.rc-page .forcethembtn span {
+  padding: 8px 28px;
+}
+.rc-page .whtbtn {
+  background: #fff;
+  border-color: #fff;
+}
+.rc-page .whtbtn span {
+  color: #000;
+}
+.rc-page .whtbtn:hover span {
+  color: #fff;
+}
+
+/* ---------- intro ---------- */
+.rc-intro {
+  padding: 70px 0 90px;
+  margin-top: 0;
+}
+.rc-intro h4 {
+  font-size: 34px !important;
+  line-height: 42px !important;
+}
+.rc-intro p {
+  max-width: 900px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+/* ---------- contact cards ---------- */
+.rc-cards {
+  position: relative;
+  padding: 0 0 110px;
+  background: linear-gradient(180deg, #000 0 90px, #f2f5f9 90px 100%);
+}
+.rc-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 34px 28px 30px;
+  background: #fff;
+  box-shadow: 0 15px 40px rgba(15, 15, 19, 0.1);
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.rc-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--rc-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s;
+}
+.rc-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 108, 181, 0.18);
+}
+.rc-card:hover::before {
+  transform: scaleX(1);
+}
+.rc-card__icon {
+  display: inline-flex;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--rc-dark);
+  color: #fff;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  transition: background 0.4s;
+}
+.rc-card:hover .rc-card__icon {
+  background: var(--rc-blue);
+}
+.rc-card--whatsapp:hover .rc-card__icon {
+  background: var(--rc-wa);
+}
+.rc-card__label {
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7b7f8a;
+}
+.rc-card__value {
+  flex: 1;
+  margin-bottom: 22px;
+  font-size: 20px;
+  line-height: 29px;
+  font-weight: 500;
+  color: #111;
+  text-decoration: none;
+  word-break: break-word;
+}
+.rc-card--pin .rc-card__value {
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 400;
+}
+.rc-card__value:hover {
+  color: var(--rc-blue);
+}
+.rc-card__action {
+  position: relative;
+  padding-right: 26px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rc-blue);
+  text-decoration: none;
+}
+.rc-card__action::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  transition: right 0.3s;
+}
+.rc-card:hover .rc-card__action::after {
+  right: 0;
+}
+
+/* ---------- enquiry form ---------- */
+.rc-enquiry {
+  padding: 110px 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 100% 0%, rgba(0, 108, 181, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--rc-dark) 0%, #000 100%);
+}
+.rc-enquiry__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.rc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.rc-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.rc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+.rc-form label > span {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9aa0ad;
+}
+.rc-form input,
+.rc-form select,
+.rc-form textarea {
+  min-height: 50px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  background: var(--rc-dark-2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+.rc-form select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #2aa0ff 50%),
+    linear-gradient(135deg, #2aa0ff 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+.rc-form select option {
+  background: var(--rc-dark-2);
+  color: #fff;
+}
+.rc-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.rc-form input::placeholder,
+.rc-form textarea::placeholder {
+  color: #6b707c;
+}
+.rc-form input:focus,
+.rc-form select:focus,
+.rc-form textarea:focus {
+  border-color: var(--rc-blue-light);
+  background-color: #14141b;
+}
+.rc-form .has-error input {
+  border-color: #e5484d;
+}
+.rc-form em {
+  font-style: normal;
+  font-size: 13px;
+  color: #ff6b6f;
+}
+.rc-form__actions {
+  margin-top: 10px;
+}
+.rc-form__sent {
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--rc-wa);
+  background: rgba(37, 211, 102, 0.1);
+  color: #d9f7e4;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.rc-form__error {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid #e5484d;
+  background: rgba(229, 72, 77, 0.12);
+  color: #ffd6d7;
+  font-size: 15px;
+}
+.rc-form--done .rc-form__sent {
+  font-size: 17px;
+  line-height: 28px;
+}
+.rc-form--done .rc-form__actions {
+  margin-top: 0;
+}
+
+.rc-enquiry__media {
+  position: relative;
+}
+.rc-enquiry__media::before {
+  content: '';
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 50%;
+  height: 50%;
+  border-top: 5px solid var(--rc-blue);
+  border-right: 5px solid var(--rc-blue);
+}
+.rc-enquiry__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+.rc-hours {
+  position: absolute;
+  left: -30px;
+  bottom: -30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px 20px 22px;
+  background: var(--rc-blue);
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+.rc-hours .rc-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+}
+.rc-hours span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.rc-hours a {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- location ---------- */
+.rc-location {
+  padding: 110px 0;
+  background: #fff;
+}
+.rc-map {
+  position: relative;
+  height: 520px;
+  background: #e8edf3;
+  box-shadow: 0 20px 50px rgba(15, 15, 19, 0.12);
+}
+.rc-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.rc-map__card {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  max-width: 360px;
+  padding: 30px 30px 32px;
+  background: var(--rc-dark);
+  color: #fff;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+.rc-map__card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 4px;
+  background: var(--rc-blue);
+}
+.rc-map__card h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  color: #fff;
+}
+.rc-map__card address {
+  margin: 0 0 24px;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 26px;
+  color: #c6c9d2;
+}
+
+/* ---------- WhatsApp CTA ---------- */
+.rc-cta {
+  padding: 70px 0;
+  background:
+    linear-gradient(100deg, var(--rc-blue) 0%, #004f86 60%, #003a63 100%);
+}
+.rc-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.rc-cta h2 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  color: #fff;
+}
+.rc-cta p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.rc-cta__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 34px;
+  background: var(--rc-wa);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: skew(-15deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s, transform 0.3s;
+}
+.rc-cta__btn > * {
+  transform: skew(15deg);
+}
+.rc-cta__btn:hover {
+  background: #1ebe5a;
+  color: #fff;
+  transform: skew(-15deg) translateY(-3px);
+}
+.rc-cta__btn .rc-icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- vehicle strip ---------- */
+.rc-strip {
+  background: #000;
+  padding: 60px 10px 0;
+}
+.rc-strip .abt-vehicle-list {
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+/* ---------- floating WhatsApp button ---------- */
+.rc-wa-float {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--rc-wa);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  animation: rc-pulse 2.4s infinite;
+}
+.rc-wa-float:hover {
+  color: #fff;
+  background: #1ebe5a;
+}
+@keyframes rc-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 10px 25px rgba(0, 0, 0, 0.35); }
+  70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 10px 25px rgba(0, 0, 0, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 25px rgba(0, 0, 0, 0.35); }
+}
+body.unscroll .rc-wa-float {
+  display: none;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1280px) {
+  .rc-cards__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .rc-enquiry__grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .rc-enquiry__media {
+    margin: 0 18px 30px 30px;
+  }
+  .rc-enquiry,
+  .rc-location {
+    padding: 80px 0;
+  }
+  .rc-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rc-strip .mob-vehicle-strip {
+    width: 100%;
+    margin: 0 0 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rc-title h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .rc-title p,
+  .rc-intro p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .rc-intro {
+    padding: 50px 0 60px;
+  }
+  .rc-intro h4 {
+    font-size: 28px !important;
+    line-height: 36px !important;
+  }
+  .rc-cards {
+    padding-bottom: 60px;
+    background: linear-gradient(180deg, #000 0 60px, #f2f5f9 60px 100%);
+  }
+  .rc-cards__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .rc-card {
+    padding: 26px 22px 24px;
+  }
+  .rc-card__icon {
+    width: 56px;
+    height: 56px;
+    padding: 13px;
+    margin-bottom: 18px;
+  }
+  .rc-enquiry,
+  .rc-location {
+    padding: 60px 0;
+  }
+  .rc-form__row {
+    grid-template-columns: 1fr;
+  }
+  .rc-enquiry__media {
+    margin: 0 12px 30px 12px;
+  }
+  .rc-hours {
+    left: -12px;
+    bottom: -30px;
+    padding: 14px 20px 14px 16px;
+  }
+  .rc-hours a {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .rc-map {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .rc-map iframe {
+    height: 340px;
+  }
+  .rc-map__card {
+    position: relative;
+    left: 0;
+    top: 0;
+    max-width: none;
+  }
+  .rc-cta {
+    padding: 50px 0;
+  }
+  .rc-cta h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .rc-cta p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .rc-cta__btn {
+    font-size: 18px;
+    padding: 14px 28px;
+  }
+  .rc-wa-float {
+    width: 52px;
+    height: 52px;
+    padding: 12px;
+    left: 16px;
+    bottom: 16px;
+  }
+}

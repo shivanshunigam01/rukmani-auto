@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import 'aos/dist/aos.css';
@@ -20,6 +20,8 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import RouteEffects from './components/RouteEffects.jsx';
 import useInternalLinkNavigation from './hooks/useInternalLinkNavigation.js';
 
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+
 function RouterShell() {
   useInternalLinkNavigation();
 
@@ -30,12 +32,21 @@ function RouterShell() {
         {/* Full-page layout (custom banner / category styles) */}
         <Route path="/vehicles/traveller" element={<TravellerPage />} />
         <Route path="/vehicles" element={<VehiclesPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={null}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
 
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
           <Route path="vehicles/:slug" element={<VehicleDetailPage />} />
-          <Route path="contact" element={<ContactPage />} />
           <Route path="enquiry" element={<EnquiryPage />} />
           <Route path="book-test-drive" element={<TestDrivePage />} />
           <Route path="service" element={<ServicePage />} />
