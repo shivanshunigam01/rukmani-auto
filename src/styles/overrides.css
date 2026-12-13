@@ -26,19 +26,39 @@
   max-width: 160px;
 }
 
-/* Navbar: Rukmani Auto + Force Motors logos on the left; menu on the right */
+/* Navbar: Rukmani left, all links centered, Force Motors logo right */
 @media (min-width: 993px) {
-  #site-header .header-inner {
+  #site-header .header-inner--balanced {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr);
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+  }
+
+  #site-header .header-slot--left {
+    justify-self: start;
+  }
+
+  #site-header .header-slot--center {
+    justify-self: center;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: nowrap;
-    width: 100%;
-    gap: 16px;
+    max-width: 100%;
+    position: relative;
+    z-index: 20;
+  }
+
+  #site-header .header-slot--right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
   #site-header .header-brand-cluster {
-    flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
     margin-right: 0 !important;
@@ -48,47 +68,44 @@
     margin-right: 0 !important;
   }
 
-  #site-header .header-logo-pair {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  #site-header .header-logo-divider {
-    flex-shrink: 0;
-    width: 1px;
-    height: 44px;
-    background: #d8dde3;
-  }
-
   #site-header .header-logo-dealer .custom-logo {
     max-height: 56px;
     max-width: 140px;
   }
 
-  #site-header .header-logo-force .force-motors-logo {
-    max-height: 52px;
-    max-width: 96px;
-  }
-
-  #site-header .header-nav-cluster {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex: 1 1 auto;
-    min-width: 0;
-    margin-left: auto;
-  }
-
   #site-header .header-nav-cluster .site-navigation {
     width: auto;
     max-width: none;
-    text-align: left;
+    text-align: center;
     flex: 0 1 auto;
   }
 
+  #site-header .header-nav-cluster .site-navigation ul.menu {
+    justify-content: center;
+  }
+
   #site-header .header-nav-cluster .right-menu {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
+  }
+
+  #site-header .header-logo-force--nav {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  #site-header .header-logo-force--nav .force-motors-logo {
+    max-height: 52px;
+    max-width: 96px;
+    display: block;
+  }
+}
+
+@media (max-width: 992px) {
+  #site-header .header-slot--right {
+    display: none;
   }
 }
 

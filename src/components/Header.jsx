@@ -105,9 +105,9 @@ export default function Header({
       className="site-header dynamic-header menu-dropdown-tablet"
       onMouseLeave={onHeaderMouseLeave}
     >
-      <div className="header-inner">
-        <div className="site-branding show-logo header-brand-cluster">
-          <div className="site-logo show header-logo-pair">
+      <div className="header-inner header-inner--balanced">
+        <div className="header-slot header-slot--left site-branding show-logo header-brand-cluster">
+          <div className="site-logo show">
             <a
               href={brand.home}
               className="custom-logo-link header-logo-dealer"
@@ -116,19 +116,10 @@ export default function Header({
             >
               <img width="94" height="61" src={brand.logo} className="custom-logo" alt={brand.logoAlt} />
             </a>
-            <span className="header-logo-divider" aria-hidden="true" />
-            <a
-              href={brand.forceLogoHref}
-              className="custom-logo-link header-logo-force"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img width="94" height="61" src={brand.forceLogo} className="custom-logo force-motors-logo" alt={brand.forceLogoAlt} />
-            </a>
           </div>
         </div>
 
-        <div className="header-nav-cluster">
+        <div className="header-slot header-slot--center header-nav-cluster">
           <nav className="site-navigation show" aria-label="Main menu">
             <MenuList
               id="menu-mein-menu"
@@ -137,7 +128,6 @@ export default function Header({
               vehiclesItemRef={vehiclesItemRef}
             />
           </nav>
-
           <div className="right-menu">
             {rightMenu.map((link) => (
               <a key={link.href} href={link.href} className={link.className}>
@@ -145,6 +135,18 @@ export default function Header({
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="header-slot header-slot--right">
+          <a
+            href={brand.forceLogoHref}
+            className="custom-logo-link header-logo-force header-logo-force--nav"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={brand.forceLogoAlt}
+          >
+            <img width="94" height="61" src={brand.forceLogo} className="custom-logo force-motors-logo" alt="" />
+          </a>
         </div>
 
         <div className="mobhambgmenu" onClick={() => onMobileMenuChange(true)} role="button" aria-label="Open menu">
