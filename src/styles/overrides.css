@@ -1,0 +1,10 @@
+/*
+ * Small fixes on top of the original stylesheet (site.css).
+ */
+
+/* The decorative background shape sits above the "A FORCE to Reckon With" video and
+   swallows clicks on its play button (also true of the original page). Let clicks through. */
+.topleftshape::after,
+.homevidsec .elementor-custom-embed-play::after {
+  pointer-events: none;
+}

@@ -1,0 +1,28 @@
+# Robots.txt for Rukmani Auto - Authorised Force Motors Dealer
+# https://rukmani-motors.vercel.app
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /*.json
+Disallow: *?*sort=
+Disallow: *?*filter=
+
+# Specific rules for search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Sitemap
+Sitemap: https://rukmani-motors.vercel.app/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1
+
+# Request rate
+Request-rate: 1/10s
