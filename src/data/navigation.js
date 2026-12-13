@@ -7,6 +7,10 @@ export const brand = {
   logo: dealership.branding.logo,
   mobileLogo: dealership.branding.mobileLogoUrl,
   logoAlt: dealership.branding.logoAlt,
+  /** Official Force Motors mark (after Rukmani Auto logo in the header). */
+  forceLogo: '/images/force-logo.svg',
+  forceLogoAlt: 'Force Motors',
+  forceLogoHref: dealership.manufacturer.website,
   hamburgerIcon: '/images/icon-hamburger.svg',
   dealerIcon: '/images/icon-dealer.svg',
   home: '/',

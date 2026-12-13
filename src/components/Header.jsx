@@ -10,13 +10,15 @@ export default function Header({
   megaMenuOpen,
   onMegaMenuOpenChange,
 }) {
-  function MenuList({ id, withIds = true, onVehiclesHover, vehiclesItemRef }) {
+  function MenuList({ id, withIds = true, onVehiclesHover, onOtherItemHover, vehiclesItemRef }) {
     return (
       <ul id={id} className="menu">
         {mainMenu.map((item) => {
           const hasChildren = item.children.length > 0;
           const isVehiclesMega = item.id === VEHICLES_MENU_ID || item.megaMenu;
-          const hoverProps = isVehiclesMega && onVehiclesHover ? onVehiclesHover : {};
+          let hoverProps = {};
+          if (isVehiclesMega && onVehiclesHover) hoverProps = onVehiclesHover;
+          else if (!isVehiclesMega && onOtherItemHover) hoverProps = { onMouseEnter: onOtherItemHover };
           return (
             <li
               key={item.id}
@@ -69,6 +71,11 @@ export default function Header({
     setMegaOpen(true);
   };
 
+  const closeMegaMenu = () => {
+    clearTimeout(closeTimer.current);
+    setMegaOpen(false);
+  };
+
   const vehiclesHoverHandlers = {
     onMouseEnter: openMegaMenu,
     onMouseLeave: (e) => {
@@ -99,33 +106,45 @@ export default function Header({
       onMouseLeave={onHeaderMouseLeave}
     >
       <div className="header-inner">
-        <nav className="site-navigation show" aria-label="Main menu">
-          <MenuList
-            id="menu-mein-menu"
-            onVehiclesHover={vehiclesHoverHandlers}
-            vehiclesItemRef={vehiclesItemRef}
-          />
-        </nav>
-
-        <div className="site-branding show-logo">
-          <div className="site-logo show">
+        <div className="site-branding show-logo header-brand-cluster">
+          <div className="site-logo show header-logo-pair">
             <a
               href={brand.home}
-              className="custom-logo-link"
+              className="custom-logo-link header-logo-dealer"
               rel="home"
               {...(location.pathname === '/' ? { 'aria-current': 'page' } : {})}
             >
               <img width="94" height="61" src={brand.logo} className="custom-logo" alt={brand.logoAlt} />
             </a>
+            <span className="header-logo-divider" aria-hidden="true" />
+            <a
+              href={brand.forceLogoHref}
+              className="custom-logo-link header-logo-force"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img width="94" height="61" src={brand.forceLogo} className="custom-logo force-motors-logo" alt={brand.forceLogoAlt} />
+            </a>
           </div>
         </div>
 
-        <div className="right-menu">
-          {rightMenu.map((link) => (
-            <a key={link.href} href={link.href} className={link.className}>
-              {link.label}
-            </a>
-          ))}
+        <div className="header-nav-cluster">
+          <nav className="site-navigation show" aria-label="Main menu">
+            <MenuList
+              id="menu-mein-menu"
+              onVehiclesHover={vehiclesHoverHandlers}
+              onOtherItemHover={closeMegaMenu}
+              vehiclesItemRef={vehiclesItemRef}
+            />
+          </nav>
+
+          <div className="right-menu">
+            {rightMenu.map((link) => (
+              <a key={link.href} href={link.href} className={link.className}>
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="mobhambgmenu" onClick={() => onMobileMenuChange(true)} role="button" aria-label="Open menu">

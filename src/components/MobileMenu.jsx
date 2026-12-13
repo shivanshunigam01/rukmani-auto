@@ -23,8 +23,11 @@ export default function MobileMenu({ open, onClose }) {
   return (
     <div className={`mobile-menu${open ? ' showmobmenu' : ''}`}>
       <div className="mobile-menu-inner">
-        <div className="mob-menu-title">
-          <img src={brand.mobileLogo} alt={brand.logoAlt} />
+        <div className="mob-menu-title mob-menu-title--dual">
+          <div className="mob-menu-logos">
+            <img src={brand.mobileLogo} alt={brand.logoAlt} />
+            <img src={brand.forceLogo} alt={brand.forceLogoAlt} className="mob-force-logo" />
+          </div>
           <div className="closemobmenu" onClick={onClose} role="button" aria-label="Close menu" />
         </div>
 
