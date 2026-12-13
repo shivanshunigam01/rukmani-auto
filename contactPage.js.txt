@@ -1,0 +1,46 @@
+// Content for the Contact Rukmani Auto page (/contact).
+
+export const contact = {
+  phoneDisplay: '+91 91246 28427',
+  phoneHref: 'tel:+919124628427',
+  email: 'sales@rukmaniauto.net',
+  whatsappNumber: '919124628427',
+  whatsapp: 'https://wa.me/919124628427',
+  address: 'AT-Dungripadar, NH-26, Kesinga Road, PO-Thuapadar, Bhawanipatna, Kalahandi, Odisha – 766002',
+  addressLines: ['AT-Dungripadar, NH-26, Kesinga Road,', 'PO-Thuapadar, Bhawanipatna,', 'Kalahandi, Odisha – 766002'],
+  mapQuery: 'Rukmani Auto, Dungripadar, NH-26, Kesinga Road, Bhawanipatna, Kalahandi, Odisha 766002',
+};
+
+export const banner = {
+  desktop: '/images/contact-banner-desktop.webp',
+  mobile: '/images/contact-banner-mobile.webp',
+  copyLines: ['We’re Here', 'to Help.'],
+  title: 'Contact Rukmani Auto',
+};
+
+export const intro = {
+  heading: 'Get in Touch',
+  text: 'We’re here to help! Reach out to us for sales enquiry, test drive booking, service, or any vehicle-related assistance.',
+};
+
+// The four contact cards. `kind` picks the icon.
+export const cards = [
+  { kind: 'phone', label: 'Phone', value: contact.phoneDisplay, href: contact.phoneHref, action: 'Call Now' },
+  { kind: 'mail', label: 'Email', value: contact.email, href: `mailto:${contact.email}`, action: 'Send Email' },
+  { kind: 'whatsapp', label: 'WhatsApp', value: 'Message us on WhatsApp', href: contact.whatsapp, action: 'Open Chat', newTab: true },
+  { kind: 'pin', label: 'Address', value: contact.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapQuery)}`, action: 'Get Directions', newTab: true },
+];
+
+// Options for the enquiry form. The form sends the enquiry as a WhatsApp message (no server needed).
+export const enquiry = {
+  title: 'Send an Enquiry',
+  subtitle: 'Fill in your details and our team will call you back.',
+  image: '/images/about-dealership.webp',
+  types: ['Sales enquiry', 'Test drive booking', 'Service', 'Spare parts', 'Other vehicle assistance'],
+  vehicles: ['Force Urbania', 'Force Traveller', 'Force Trax Gama', 'Force Trax Cruiser', 'Force Monobus', 'Not sure yet'],
+};
+
+export const location = {
+  title: 'Location',
+  subtitle: 'Visit our showroom & service centre on NH-26, Kesinga Road.',
+};

@@ -102,6 +102,9 @@ function EnquiryDrawer({ enquiry, onClose, onToast, onDelete }) {
             <div><dt>Enquiry type</dt><dd>{e.type}</dd></div>
             <div><dt>Source</dt><dd>{e.source}{e.page ? ` (${e.page})` : ''}</dd></div>
             <div><dt>Contact consent</dt><dd>{e.consent ? 'Yes' : 'Not given'}</dd></div>
+            {Object.entries(e.details || {}).map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
             <div className="adm-details__full"><dt>Customer message</dt><dd>{e.message || <span className="adm-muted">No message</span>}</dd></div>
           </dl>
 

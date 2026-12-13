@@ -136,6 +136,7 @@ export const ENQUIRY_COLUMNS = [
   { label: 'Source', value: 'source' },
   { label: 'Status', value: (e) => statusLabel(e.status) },
   { label: 'Follow-up', value: 'followUpAt' },
+  { label: 'Details', value: (e) => Object.entries(e.details || {}).map(([k, v]) => `${k}: ${v}`).join(' | ') },
   { label: 'Message', value: 'message' },
   { label: 'Notes', value: (e) => (e.notes || []).map((n) => `[${fmtDate(n.at)}] ${n.text}`).join(' | ') },
 ];

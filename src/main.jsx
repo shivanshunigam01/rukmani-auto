@@ -34,6 +34,7 @@ function RouterShell() {
         <Route path="/vehicles" element={<VehiclesPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/service" element={<ServicePage />} />
 
         <Route
           path="/admin/*"
@@ -49,7 +50,6 @@ function RouterShell() {
           <Route path="vehicles/:slug" element={<VehicleDetailPage />} />
           <Route path="enquiry" element={<EnquiryPage />} />
           <Route path="book-test-drive" element={<TestDrivePage />} />
-          <Route path="service" element={<ServicePage />} />
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="terms-and-conditions" element={<TermsPage />} />
           <Route path="404" element={<NotFoundPage />} />

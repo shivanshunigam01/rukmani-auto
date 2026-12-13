@@ -21,7 +21,7 @@ export const STATUSES = [
 ];
 export const statusLabel = (id) => STATUSES.find((s) => s.id === id)?.label ?? id;
 
-export const ENQUIRY_TYPES = ['Vehicle booking', 'Sales enquiry', 'Test drive booking', 'Service', 'Spare parts', 'Other vehicle assistance'];
+export const ENQUIRY_TYPES = ['Vehicle booking', 'Sales enquiry', 'Test drive booking', 'Service booking', 'Service', 'Spare parts', 'Other vehicle assistance'];
 
 /* ---------- low-level helpers ---------- */
 
@@ -50,6 +50,15 @@ function nextRef(list, date = new Date()) {
     return Number.isFinite(n) && n > m ? n : m;
   }, 0);
   return `RA-${yy}-${String(max + 1).padStart(4, '0')}`;
+}
+
+function cleanDetails(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    const val = typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v ?? '').trim();
+    if (val) out[String(k).slice(0, 60)] = val.slice(0, 500);
+  }
+  return Object.keys(out).length ? out : null;
 }
 
 export const normalisePhone = (p = '') => String(p).replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
@@ -98,6 +107,7 @@ export async function saveEnquiry(data) {
     source: data.source || 'Website',
     page: data.page || window.location.pathname,
     consent: Array.isArray(data.consent) ? data.consent.length > 0 : Boolean(data.consent),
+    details: data.details && typeof data.details === 'object' ? cleanDetails(data.details) : null,
     status: 'new',
     followUpAt: '',
     notes: [],
